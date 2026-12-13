@@ -16,14 +16,15 @@ jobs:
       - name: Install Theos and Link Xcode SDK
         run: |
           brew install ldid
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          mkdir -p $HOME/theos/sdks
-          ln -s "$(xcrun --sdk iphoneos --show-sdk-path)" "$HOME/theos/sdks/iPhoneOS.sdk"
+          export THEOS=$HOME/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          mkdir -p $THEOS/sdks
+          ln -s "$(xcrun --sdk iphoneos --show-sdk-path)" "$THEOS/sdks/iPhoneOS.sdk"
+          # این خط متغیر رو برای مرحله بعدی (کامپایل) هم ذخیره میکنه
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
 
       - name: Compile Dylib
         working-directory: ./CloudUnlocker
-        env:
-          THEOS: ${{ runner.home }}/theos
         run: |
           make package FINALPACKAGE=1
 
