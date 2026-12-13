@@ -1,10 +1,11 @@
-ARCHS = arm64
+ARCHS = arm64 arm64e
 TARGET = iphone:clang:latest:14.0
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = CloudUnlocker
-CloudUnlocker_FILES = Tweak.xm
+LIBRARY_NAME = CloudUnlocker
+CloudUnlocker_FILES = Tweak.x
 CloudUnlocker_CFLAGS = -fobjc-arc
+CloudUnlocker_INSTALL_PATH = /usr/lib
 
-include $(THEOS_MAKE_PATH)/tweak.mk
+include $(THEOS_MAKE_PATH)/library.mk
