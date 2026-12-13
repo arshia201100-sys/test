@@ -13,13 +13,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos and iOS SDK
+      - name: Install Theos and Link Xcode SDK
         run: |
           brew install ldid
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          curl -LO https://github.com/xybp888/iOS-SDKs/releases/download/iOS-SDKs/iPhoneOS14.5.sdk.tar.xz
           mkdir -p $HOME/theos/sdks
-          tar -xf iPhoneOS14.5.sdk.tar.xz -C $HOME/theos/sdks
+          ln -s "$(xcrun --sdk iphoneos --show-sdk-path)" "$HOME/theos/sdks/iPhoneOS.sdk"
 
       - name: Compile Dylib
         working-directory: ./CloudUnlocker
